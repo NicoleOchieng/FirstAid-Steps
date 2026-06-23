@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FirstLine — Interactive First Aid Guide</title>
+<meta name="description" content="An interactive, step-by-step educational first aid guide for common emergencies." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="12" y1="4" x2="12" y2="20"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+      </svg>
+    </span>
+    <span class="brand-name">FirstLine</span>
+  </div>
+  <button id="emergency-btn" class="emergency-btn" type="button">
+    <span class="emergency-pulse" aria-hidden="true"></span>
+    Call Emergency Services
+  </button>
+</header>
+
+<div class="ecg-strip" aria-hidden="true">
+  <div class="ecg-track" id="ecg-track">
+    <svg id="ecg-svg" class="ecg-svg" viewBox="0 0 1200 40" preserveAspectRatio="none">
+      <polyline id="ecg-line" points="" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline>
+    </svg>
+  </div>
+</div>
+
+<main id="main">
+
+  <section id="intro" class="intro">
+    <p class="eyebrow">Educational first aid walkthroughs</p>
+    <h1>When something goes wrong,<br />know the next step.</h1>
+    <div class="disclaimer">
+      <p>
+        FirstLine is a learning project, not medical training or a substitute for professional care.
+        In a real emergency, call your local emergency number right away. The steps shown here are
+        general public guidance and may not fit every situation — a certified first aid or CPR course
+        is the real thing.
+      </p>
+    </div>
+  </section>
+
+  <section id="scenario-select" class="scenario-grid" aria-label="Choose a situation">
+    <!-- scenario cards injected by JS -->
+  </section>
+
+  <section id="flow" class="flow hidden" aria-live="polite">
+    <div class="flow-toolbar">
+      <button id="back-btn" class="text-btn" type="button">&larr; All situations</button>
+    </div>
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Your path"></nav>
+    <div id="node-container" class="node-container" tabindex="-1"></div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <p>Built as a learning project to practice HTML, CSS &amp; JavaScript. Always take a certified first aid / CPR course for real-world readiness.</p>
+</footer>
+
+<div class="modal-overlay" id="emergency-modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close-btn" type="button" aria-label="Close">&times;</button>
+    <p class="eyebrow">Right now</p>
+    <h2 id="modal-title">Call your local emergency number</h2>
+    <p>Emergency numbers vary by country. A few common ones:</p>
+    <ul class="modal-list">
+      <li><span>United States / Canada</span><strong>911</strong></li>
+      <li><span>European Union</span><strong>112</strong></li>
+      <li><span>United Kingdom</span><strong>999 / 112</strong></li>
+      <li><span>Kenya</span><strong>999 / 112</strong></li>
+      <li><span>Australia</span><strong>000</strong></li>
+    </ul>
+    <p class="modal-note">Not sure? Search "[your country] emergency number" or check your phone's emergency dial screen.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
